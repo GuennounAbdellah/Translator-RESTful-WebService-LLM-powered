@@ -4,6 +4,7 @@ import com.demo.translatorrestfullwebservice.dto.TranslationRequest;
 import com.demo.translatorrestfullwebservice.dto.TranslationResponse;
 import com.demo.translatorrestfullwebservice.service.TranslationService;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -26,6 +27,7 @@ public class TranslatorResource {
 
     @POST
     @Path("/translate")
+    @RolesAllowed("USER")
     public Response translate(TranslationRequest request) {
 
         LOGGER.info("========== TRANSLATION ENDPOINT REACHED ==========");
